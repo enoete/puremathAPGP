@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sequences & Series Practice Problems</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #f0f0f0;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .problem-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .problem-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .problem-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .parts {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .part {
+            margin: 10px 0;
+            font-size: 1.05em;
+            color: #444;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .hint-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .hint-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(240,147,251,0.4);
+        }
+
+        .solution-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .solution-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(79,172,254,0.4);
+        }
+
+        .hint-box, .solution-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+            animation: slideDown 0.4s ease;
+        }
+
+        .hint-box {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe8f0 100%);
+            border-left: 5px solid #f5576c;
+        }
+
+        .solution-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-left: 5px solid #00f2fe;
+        }
+
+        .hint-box.show, .solution-box.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hint-title, .solution-title {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        .hint-title::before {
+            content: "💡 ";
+        }
+
+        .solution-title::before {
+            content: "✓ ";
+        }
+
+        .hint-content, .solution-content {
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .formula {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #667eea;
+        }
+
+        .step {
+            margin: 15px 0;
+            padding-left: 15px;
+        }
+
+        .step-number {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .problem-card {
+                padding: 20px;
+            }
+
+            .button-container {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 Sequences & Series</h1>
+        <p class="subtitle">Practice Problems with Hints & Solutions</p>
+
+        <!-- Problem 1 -->
+        <div class="problem-card">
+            <span class="problem-number">Problem 1</span>
+            <div class="problem-text">
+                The tenth term of an arithmetic progression is 75 and the sum of the first fifteen terms is 1035. Find:
+            </div>
+            <div class="parts">
+                <div class="part">(a) the first term of the arithmetic progression</div>
+                <div class="part">(b) the common difference</div>
+                <div class="part">(c) the fifteenth term of the progression</div>
+            </div>
+            <div class="button-container">
+                <button class="hint-btn" onclick="toggleHint(1)">Show Hint</button>
+                <button class="solution-btn" onclick="toggleSolution(1)">Show Solution</button>
+            </div>
+            <div id="hint1" class="hint-box">
+                <div class="hint-title">Hint</div>
+                <div class="hint-content">
+                    Use the formulas for arithmetic progressions:
+                    <div class="formula">
+                        • nth term: a<sub>n</sub> = a + (n-1)d<br>
+                        • Sum of n terms: S<sub>n</sub> = n/2[2a + (n-1)d]
+                    </div>
+                    Set up two equations using the given information:
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>a<sub>10</sub> = 75</li>
+                        <li>S<sub>15</sub> = 1035</li>
+                    </ul>
+                    Then solve simultaneously for a and d.
+                </div>
+            </div>
+            <div id="solution1" class="solution-box">
+                <div class="solution-title">Solution</div>
+                <div class="solution-content">
+                    <div class="step">
+                        <span class="step-number">Step 1:</span> Using a<sub>10</sub> = 75
+                        <div class="formula">
+                            a + 9d = 75 ... (equation 1)
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 2:</span> Using S<sub>15</sub> = 1035
+                        <div class="formula">
+                            15/2[2a + 14d] = 1035<br>
+                            15[a + 7d] = 1035<br>
+                            a + 7d = 69 ... (equation 2)
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 3:</span> Subtract equation 2 from equation 1
+                        <div class="formula">
+                            (a + 9d) - (a + 7d) = 75 - 69<br>
+                            2d = 6<br>
+                            <strong>d = 3</strong>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 4:</span> Substitute d = 3 into equation 2
+                        <div class="formula">
+                            a + 7(3) = 69<br>
+                            a + 21 = 69<br>
+                            <strong>a = 48</strong>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 5:</span> Find a<sub>15</sub>
+                        <div class="formula">
+                            a<sub>15</sub> = a + 14d<br>
+                            a<sub>15</sub> = 48 + 14(3)<br>
+                            a<sub>15</sub> = 48 + 42<br>
+                            <strong>a<sub>15</sub> = 90</strong>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px;">
+                        <strong>Answers:</strong><br>
+                        (a) First term a = 48<br>
+                        (b) Common difference d = 3<br>
+                        (c) Fifteenth term a<sub>15</sub> = 90
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="problem-card">
+            <span class="problem-number">Problem 2</span>
+            <div class="problem-text">
+                Find the sum of all the even numbers between 81 and 151.
+            </div>
+            <div class="button-container">
+                <button class="hint-btn" onclick="toggleHint(2)">Show Hint</button>
+                <button class="solution-btn" onclick="toggleSolution(2)">Show Solution</button>
+            </div>
+            <div id="hint2" class="hint-box">
+                <div class="hint-title">Hint</div>
+                <div class="hint-content">
+                    The even numbers between 81 and 151 form an arithmetic sequence:
+                    <div class="formula">82, 84, 86, ..., 150</div>
+                    Find:
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>First term (a) = 82</li>
+                        <li>Last term (l) = 150</li>
+                        <li>Common difference (d) = 2</li>
+                        <li>Number of terms (n) using: a<sub>n</sub> = a + (n-1)d</li>
+                    </ul>
+                    Then use: S<sub>n</sub> = n/2(a + l)
+                </div>
+            </div>
+            <div id="solution2" class="solution-box">
+                <div class="solution-title">Solution</div>
+                <div class="solution-content">
+                    <div class="step">
+                        <span class="step-number">Step 1:</span> Identify the sequence
+                        <div class="formula">
+                            First even number after 81: a = 82<br>
+                            Last even number before 151: l = 150<br>
+                            Common difference: d = 2
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 2:</span> Find the number of terms
+                        <div class="formula">
+                            a<sub>n</sub> = a + (n-1)d<br>
+                            150 = 82 + (n-1)(2)<br>
+                            150 = 82 + 2n - 2<br>
+                            150 = 80 + 2n<br>
+                            70 = 2n<br>
+                            n = 35
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 3:</span> Calculate the sum
+                        <div class="formula">
+                            S<sub>n</sub> = n/2(a + l)<br>
+                            S<sub>35</sub> = 35/2(82 + 150)<br>
+                            S<sub>35</sub> = 35/2(232)<br>
+                            S<sub>35</sub> = 35 × 116<br>
+                            <strong>S<sub>35</sub> = 4060</strong>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px;">
+                        <strong>Answer:</strong> The sum of all even numbers between 81 and 151 is <strong>4060</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem 3 -->
+        <div class="problem-card">
+            <span class="problem-number">Problem 3</span>
+            <div class="problem-text">
+                The third term of an AP is four times the sixth term and the sum of the first ten terms is 150. Find:
+            </div>
+            <div class="parts">
+                <div class="part">(a) the first term and the common difference</div>
+                <div class="part">(b) the least number of terms of the AP which must be taken for the sum to be negative</div>
+            </div>
+            <div class="button-container">
+                <button class="hint-btn" onclick="toggleHint(3)">Show Hint</button>
+                <button class="solution-btn" onclick="toggleSolution(3)">Show Solution</button>
+            </div>
+            <div id="hint3" class="hint-box">
+                <div class="hint-title">Hint</div>
+                <div class="hint-content">
+                    Set up equations using the given conditions:
+                    <div class="formula">
+                        • a<sub>3</sub> = 4 × a<sub>6</sub><br>
+                        • S<sub>10</sub> = 150
+                    </div>
+                    For part (b), find when S<sub>n</sub> &lt; 0 using the sum formula. You'll need to solve a quadratic inequality.
+                </div>
+            </div>
+            <div id="solution3" class="solution-box">
+                <div class="solution-title">Solution</div>
+                <div class="solution-content">
+                    <div class="step">
+                        <span class="step-number">Step 1:</span> Using a<sub>3</sub> = 4a<sub>6</sub>
+                        <div class="formula">
+                            a + 2d = 4(a + 5d)<br>
+                            a + 2d = 4a + 20d<br>
+                            -3a = 18d<br>
+                            a = -6d ... (equation 1)
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 2:</span> Using S<sub>10</sub> = 150
+                        <div class="formula">
+                            10/2[2a + 9d] = 150<br>
+                            5[2a + 9d] = 150<br>
+                            2a + 9d = 30 ... (equation 2)
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 3:</span> Substitute equation 1 into equation 2
+                        <div class="formula">
+                            2(-6d) + 9d = 30<br>
+                            -12d + 9d = 30<br>
+                            -3d = 30<br>
+                            <strong>d = -10</strong>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 4:</span> Find a
+                        <div class="formula">
+                            a = -6d = -6(-10)<br>
+                            <strong>a = 60</strong>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 5:</span> For S<sub>n</sub> &lt; 0
+                        <div class="formula">
+                            n/2[2(60) + (n-1)(-10)] &lt; 0<br>
+                            n/2[120 - 10n + 10] &lt; 0<br>
+                            n/2[130 - 10n] &lt; 0<br>
+                            n[130 - 10n] &lt; 0<br>
+                            n[13 - n] &lt; 0
+                        </div>
+                        This is negative when n &gt; 13
+                        <div class="formula">
+                            <strong>Least number of terms = 14</strong>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px;">
+                        <strong>Answers:</strong><br>
+                        (a) First term a = 60, Common difference d = -10<br>
+                        (b) 14 terms must be taken for the sum to be negative
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="problem-card">
+            <span class="problem-number">Problem 4</span>
+            <div class="problem-text">
+                Find the 7th and 10th terms of the geometric progression with first term 2 and common ratio 6.
+            </div>
+            <div class="button-container">
+                <button class="hint-btn" onclick="toggleHint(4)">Show Hint</button>
+                <button class="solution-btn" onclick="toggleSolution(4)">Show Solution</button>
+            </div>
+            <div id="hint4" class="hint-box">
+                <div class="hint-title">Hint</div>
+                <div class="hint-content">
+                    For a geometric progression, the nth term is given by:
+                    <div class="formula">
+                        a<sub>n</sub> = ar<sup>n-1</sup>
+                    </div>
+                    Where:
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>a = first term = 2</li>
+                        <li>r = common ratio = 6</li>
+                        <li>n = term number</li>
+                    </ul>
+                </div>
+            </div>
+            <div id="solution4" class="solution-box">
+                <div class="solution-title">Solution</div>
+                <div class="solution-content">
+                    <div class="step">
+                        <span class="step-number">Given:</span>
+                        <div class="formula">
+                            First term a = 2<br>
+                            Common ratio r = 6
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 1:</span> Find the 7th term
+                        <div class="formula">
+                            a<sub>7</sub> = ar<sup>6</sup><br>
+                            a<sub>7</sub> = 2 × 6<sup>6</sup><br>
+                            a<sub>7</sub> = 2 × 46,656<br>
+                            <strong>a<sub>7</sub> = 93,312</strong>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 2:</span> Find the 10th term
+                        <div class="formula">
+                            a<sub>10</sub> = ar<sup>9</sup><br>
+                            a<sub>10</sub> = 2 × 6<sup>9</sup><br>
+                            a<sub>10</sub> = 2 × 10,077,696<br>
+                            <strong>a<sub>10</sub> = 20,155,392</strong>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px;">
+                        <strong>Answers:</strong><br>
+                        7th term = 93,312<br>
+                        10th term = 20,155,392
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem 5 -->
+        <div class="problem-card">
+            <span class="problem-number">Problem 5</span>
+            <div class="problem-text">
+                The sum of an infinite geometric progression is 1000 and the common ratio is 0.2. Calculate:
+            </div>
+            <div class="parts">
+                <div class="part">(a) the first term</div>
+                <div class="part">(b) the fifteenth term</div>
+                <div class="part">(c) the least number of terms of the progression whose sum exceeds 990</div>
+            </div>
+            <div class="button-container">
+                <button class="hint-btn" onclick="toggleHint(5)">Show Hint</button>
+                <button class="solution-btn" onclick="toggleSolution(5)">Show Solution</button>
+            </div>
+            <div id="hint5" class="hint-box">
+                <div class="hint-title">Hint</div>
+                <div class="hint-content">
+                    Use these formulas for geometric progressions:
+                    <div class="formula">
+                        • Sum to infinity: S<sub>∞</sub> = a/(1-r) when |r| &lt; 1<br>
+                        • nth term: a<sub>n</sub> = ar<sup>n-1</sup><br>
+                        • Sum of n terms: S<sub>n</sub> = a(1-r<sup>n</sup>)/(1-r)
+                    </div>
+                    For part (c), solve S<sub>n</sub> &gt; 990 for n.
+                </div>
+            </div>
+            <div id="solution5" class="solution-box">
+                <div class="solution-title">Solution</div>
+                <div class="solution-content">
+                    <div class="step">
+                        <span class="step-number">Given:</span>
+                        <div class="formula">
+                            S<sub>∞</sub> = 1000<br>
+                            r = 0.2
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Part (a):</span> Find the first term
+                        <div class="formula">
+                            S<sub>∞</sub> = a/(1-r)<br>
+                            1000 = a/(1-0.2)<br>
+                            1000 = a/0.8<br>
+                            a = 1000 × 0.8<br>
+                            <strong>a = 800</strong>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Part (b):</span> Find the 15th term
+                        <div class="formula">
+                            a<sub>15</sub> = ar<sup>14</sup><br>
+                            a<sub>15</sub> = 800 × (0.2)<sup>14</sup><br>
+                            a<sub>15</sub> = 800 × 1.6384 × 10<sup>-10</sup><br>
+                            <strong>a<sub>15</sub> ≈ 1.31 × 10<sup>-7</sup></strong> (or 0.000000131)
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Part (c):</span> Find n when S<sub>n</sub> &gt; 990
+                        <div class="formula">
+                            S<sub>n</sub> = a(1-r<sup>n</sup>)/(1-r)<br>
+                            S<sub>n</sub> = 800(1-0.2<sup>n</sup>)/(1-0.2)<br>
+                            S<sub>n</sub> = 800(1-0.2<sup>n</sup>)/0.8<br>
+                            S<sub>n</sub> = 1000(1-0.2<sup>n</sup>)
+                        </div>
+                        We need: 1000(1-0.2<sup>n</sup>) &gt; 990
+                        <div class="formula">
+                            1-0.2<sup>n</sup> &gt; 0.99<br>
+                            0.2<sup>n</sup> &lt; 0.01<br>
+                            n × log(0.2) &lt; log(0.01)<br>
+                            n &gt; log(0.01)/log(0.2)<br>
+                            n &gt; 2.861
+                        </div>
+                        <strong>Least number of terms = 3</strong>
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px;">
+                        <strong>Answers:</strong><br>
+                        (a) First term a = 800<br>
+                        (b) Fifteenth term ≈ 1.31 × 10<sup>-7</sup><br>
+                        (c) 3 terms needed for sum to exceed 990
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem 6 -->
+        <div class="problem-card">
+            <span class="problem-number">Problem 6</span>
+            <div class="problem-text">
+                On 3 June 1964, a person opened a savings account with $1500. Interest, at 7% of the amount in the account at the time, was added each year on 3 June, starting in 1965. Given that no withdrawals were made, find the year in which there was more than $7000 in the account after the interest had been added.
+            </div>
+            <div class="button-container">
+                <button class="hint-btn" onclick="toggleHint(6)">Show Hint</button>
+                <button class="solution-btn" onclick="toggleSolution(6)">Show Solution</button>
+            </div>
+            <div id="hint6" class="hint-box">
+                <div class="hint-title">Hint</div>
+                <div class="hint-content">
+                    This is a geometric progression problem:
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Initial amount: a = $1500</li>
+                        <li>Each year, the amount is multiplied by 1.07 (100% + 7%)</li>
+                        <li>So the common ratio: r = 1.07</li>
+                        <li>After n years: Amount = 1500 × (1.07)<sup>n</sup></li>
+                    </ul>
+                    Find the smallest n where 1500 × (1.07)<sup>n</sup> &gt; 7000, then add n to 1964.
+                </div>
+            </div>
+            <div id="solution6" class="solution-box">
+                <div class="solution-title">Solution</div>
+                <div class="solution-content">
+                    <div class="step">
+                        <span class="step-number">Step 1:</span> Set up the equation
+                        <div class="formula">
+                            Initial deposit (1964): $1500<br>
+                            Growth rate: 7% per year<br>
+                            After n years: Amount = 1500 × (1.07)<sup>n</sup>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 2:</span> Find when the amount exceeds $7000
+                        <div class="formula">
+                            1500 × (1.07)<sup>n</sup> &gt; 7000<br>
+                            (1.07)<sup>n</sup> &gt; 7000/1500<br>
+                            (1.07)<sup>n</sup> &gt; 4.667
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 3:</span> Solve for n using logarithms
+                        <div class="formula">
+                            n × log(1.07) &gt; log(4.667)<br>
+                            n &gt; log(4.667)/log(1.07)<br>
+                            n &gt; 0.6691/0.0294<br>
+                            n &gt; 22.76
+                        </div>
+                        So we need n = 23 years.
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Step 4:</span> Calculate the year
+                        <div class="formula">
+                            Year = 1964 + 23 = 1987
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">Verification:</span>
+                        <div class="formula">
+                            After 22 years (1986): 1500 × (1.07)<sup>22</sup> = $6827.42 &lt; $7000<br>
+                            After 23 years (1987): 1500 × (1.07)<sup>23</sup> = $7305.14 &gt; $7000 ✓
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px;">
+                        <strong>Answer:</strong> In <strong>1987</strong>, there was more than $7000 in the account after the interest had been added.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleHint(problemNumber) {
+            const hintBox = document.getElementById(`hint${problemNumber}`);
+            hintBox.classList.toggle('show');
+        }
+
+        function toggleSolution(problemNumber) {
+            const solutionBox = document.getElementById(`solution${problemNumber}`);
+            solutionBox.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
